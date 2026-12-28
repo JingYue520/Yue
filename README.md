@@ -1,12 +1,14 @@
 [![鲸居 · Whale House，点击进入三维个人博客。黄昏的光从阳台照进客厅。](art/loft.jpg)](https://jingyue520.github.io/Yue/whale-house/)
 
-**[进入鲸居 · 在线漫游 ↗](https://jingyue520.github.io/Yue/whale-house/)**　 ·　 [直接去书房](https://jingyue520.github.io/Yue/whale-house/#/study/books)　 ·　 [查看前端源码](whale-house/src/)　 ·　 [后端与工具](tools/)　 ·　 [下载完整项目](https://github.com/JingYue520/Yue/archive/refs/heads/main.zip)
+## [🐳 点击进入鲸居 · 3D 个人博客 ↗](https://jingyue520.github.io/Yue/whale-house/)
+
+点上方封面或标题就能走进客厅，无需下载或登录。也可以[直接去书房读书](https://jingyue520.github.io/Yue/whale-house/#/study/books)。
 
 **如果把博客的目录换成一张户型图，你会先推开哪扇门？**
 
 在鲸居，想读点东西就去书房，想看项目就去造物间。也可以哪儿都不去，坐在沙发上，等窗外的天色暗下来。
 
-鲸居用 Three.js 搭建，共两层、14 个空间。点击上方图片就可以进屋，也可以直接在这里读[技术笔记](#博客精选)或[查看运行说明](#源码与本地运行)。
+鲸居用 Three.js 搭建，共两层、14 个空间。想了解这座小屋怎么搭起来的，可以读[技术笔记](#博客精选)，也可以查看[前端源码](whale-house/src/)、[后端与工具](tools/)或[本地运行说明](#源码与本地运行)。
 
 ## 在同一张沙发上，等四种天气
 
@@ -34,9 +36,13 @@
 
 [打开书房笔记，自己算一遍显存预算 →](notes/kv-cache.md)
 
-## 源码与本地运行
+## [🐳 在线打开鲸居个人博客 ↗](https://jingyue520.github.io/Yue/whale-house/)
 
-下载 ZIP 并解压，双击 [whale-house/index.html](whale-house/index.html) 即可离线逛屋。在线体验需要浏览器支持 WebGL，按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 可直达房间和笔记。
+[进入三维客厅](https://jingyue520.github.io/Yue/whale-house/)　·　[打开鲸屿书馆](https://jingyue520.github.io/Yue/whale-house/#/study/books)
+
+单击即可在支持 WebGL 的浏览器里体验，无需下载。进屋后按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 可以搜索房间和笔记。
+
+## 源码与本地运行
 
 | 想了解什么 | 从这里读起 |
 | --- | --- |
@@ -45,13 +51,20 @@
 | 书库与搜索如何工作 | [书籍原文与笔记](whale-house/books/) · [同步脚本](tools/sync-books.mjs) · [阅读器](whale-house/src/library-ui.js) |
 | 留言和排行榜如何保存 | [留言前端](whale-house/src/messages.js) · [Python 留言服务](tools/whale_messages.py) · [本地服务器](tools/whale_server.py) |
 
-GitHub Pages 上的留言和排行榜保存在当前浏览器。要运行带共享留言和排行榜的版本，在仓库根目录用 Python 3.10 或更高版本启动服务，然后访问 [localhost:8080](http://localhost:8080/)。
+<details>
+<summary>下载源码、离线体验与本地服务配置</summary>
+
+如需离线访问，请先[下载项目 ZIP](https://github.com/JingYue520/Yue/archive/refs/heads/main.zip) 并解压，再在电脑的文件夹里双击 `whale-house/index.html`。
+
+GitHub Pages 上的留言和排行榜保存在当前浏览器。要运行带共享留言和排行榜的版本，在仓库根目录用 Python 3.10 或更高版本启动服务，然后访问 `http://localhost:8080/`。
 
 ```sh
 python tools/whale_server.py --host 127.0.0.1 --port 8080
 ```
 
 前端使用本地 Three.js r160 和经典脚本，无需打包。修改书库后，在根目录运行 `node tools/check-house.mjs` 同步内容并检查房间与寻路。公开版保留三首原创黑胶和本机选歌功能，未附带商业录音、个人数据库或访问密钥。
+
+</details>
 
 ---
 
