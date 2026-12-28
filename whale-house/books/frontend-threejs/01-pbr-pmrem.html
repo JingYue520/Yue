@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Three.js PMREM 材质实验</title><style>body{margin:24px;font:16px system-ui;background:#242e3e;color:#f3f0e9}canvas{display:block;max-width:100%;height:auto!important}</style>
+<body><h1>环境反射与粗糙度</h1><p>从左到右粗糙度为 0.06、0.35、0.8。</p>
+<script src="../../vendor/three.min.js"></script>
+<script>
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(640,340);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.append(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#242e3e');
+const camera = new THREE.PerspectiveCamera(42,640/340,.1,50);
+camera.position.set(0,1,6);
+camera.lookAt(0,0,0);
+const room = new THREE.Scene();
+for (const x of [-3,0,3]) {
+  const card = new THREE.Mesh(new THREE.PlaneGeometry(1,3),
+    new THREE.MeshBasicMaterial({color:new THREE.Color().setRGB(4,3.4,2.9),side:THREE.DoubleSide}));
+  card.position.set(x,2,4);
+  room.add(card);
+}
+const pmrem = new THREE.PMREMGenerator(renderer);
+const target = pmrem.fromScene(room,.04);
+pmrem.dispose();
+room.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
+scene.environment = target.texture;
+const sphere = new THREE.SphereGeometry(.72,32,20);
+[.06,.35,.8].forEach((roughness,i) => {
+  const mesh = new THREE.Mesh(sphere,new THREE.MeshStandardMaterial({metalness:.85,roughness,color:'#bac6d7'}));
+  mesh.position.x = (i-1)*1.65;
+  scene.add(mesh);
+});
+renderer.render(scene,camera);
+window.addEventListener('pagehide', () => {
+  scene.environment = null;
+  target.dispose();
+  scene.traverse(o => o.material?.dispose());
+  sphere.dispose();
+  renderer.dispose();
+}, {once:true});
+</script>
+</body>

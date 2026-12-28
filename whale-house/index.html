@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4ed"><title>鲸居 · 微缩小屋个人博客</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="menu.css"><link rel="stylesheet" href="guide.css"><style>
+/* First paint is independent of WebGL, fonts and external assets. */
+#whale-arrival {
+  position:fixed; inset:0; z-index:2147483646; display:grid; place-items:center;
+  background:radial-gradient(ellipse at 50% 38%,#fffdf6 5%,#f8f4ea 63%,#e7efec);
+  color:#254962; text-align:center; overflow:hidden;
+  transition:opacity .46s ease; --crossing:6%;
+}
+#whale-arrival.landed{opacity:0;pointer-events:none}
+#whale-arrival .voyage{display:grid;justify-items:center;transition:transform .5s ease}
+#whale-arrival.landed .voyage{transform:translateY(-12px)}
+#whale-arrival svg{display:block;width:min(94vw,540px,90vh);height:auto;mask-image:linear-gradient(90deg,transparent,#000 13% 87%,transparent)}
+#whale-arrival strong{font:600 clamp(26px,5vh,36px)/1.3 Georgia,'Songti SC',SimSun,serif;letter-spacing:.26em;padding-left:.26em}
+#whale-arrival span{font:600 10px/2.6 system-ui;letter-spacing:.34em;padding-left:.34em}
+#arrival-caption{font:500 13px/1.6 system-ui;letter-spacing:.09em;color:#486577}
+#whale-arrival .sea-route{width:min(194px,54vw);height:3px;background:#dae2de;border-radius:4px;margin:17px auto 12px}
+#whale-arrival .sea-route::before{content:'';display:block;height:100%;width:var(--crossing);border-radius:4px;background:linear-gradient(90deg,#428799,#75b0b1 76%,#dfac5b);transition:width .38s ease-out}
+#whale-arrival[data-step="1"]{--crossing:33%}
+#whale-arrival[data-step="2"]{--crossing:68%}
+#whale-arrival[data-step="3"]{--crossing:100%}
+#whale-arrival .lit{transition:fill .32s}
+#whale-arrival:not([data-step="0"]) .attic,#whale-arrival:is([data-step="2"],[data-step="3"]) .cabin,#whale-arrival[data-step="3"] .porch{fill:#ffcd66}
+#whale-arrival .sail{transform-origin:266px 199px;animation:whale-swim 3.5s ease-in-out infinite}
+#whale-arrival .flukes{transform-origin:152px 201px;animation:whale-tail 1.75s ease-in-out infinite alternate}
+#whale-arrival .flipper{transform-origin:271px 214px;animation:whale-tail 1.75s ease-in-out infinite alternate-reverse}
+#whale-arrival .whale-eye{transform-origin:356px 198px;animation:whale-wink 4s infinite}
+#whale-arrival .swell{animation:whale-wake 4.2s linear infinite}
+#whale-arrival .second{animation-duration:6s;animation-direction:reverse}
+#whale-arrival .sea-stars{animation:whale-twinkle 1.3s ease-in-out infinite alternate}
+#whale-arrival .puff{animation:whale-puff 2.6s ease-out infinite}
+/* Reuse the arrival illustration inside the viewport during a crossing. */
+#whale-arrival.passage{
+  position:absolute;z-index:100;inset:0;isolation:isolate;container-type:size;
+  transition:opacity .2s ease;animation:passage-in .16s ease-out;
+}
+#whale-arrival.passage .voyage{width:100%;transition:none;animation:passage-float 2.5s ease-in-out infinite;will-change:transform}
+#whale-arrival.passage svg{width:min(68%,320px);max-height:48cqh}
+#whale-arrival.passage strong,#whale-arrival.passage span{display:none}
+#whale-arrival.passage .sea-route{width:min(150px,45%);margin:4px auto 13px;transition:none}
+#whale-arrival.passage .sea-route::before{transition-duration:.16s}
+#whale-arrival.passage #arrival-caption{font-weight:600;font-size:14px;color:#254962}
+@keyframes passage-in{from{opacity:0}to{opacity:1}}
+@keyframes passage-float{50%{transform:translate3d(0,-4px,0)}}
+@keyframes whale-swim{50%{transform:translateY(-8px) rotate(-1.4deg)}}
+@keyframes whale-tail{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@keyframes whale-wink{0%,37%,42%,100%{transform:scaleY(1)}40%{transform:scaleY(.12)}}
+@keyframes whale-wake{to{transform:translateX(-180px)}}
+@keyframes whale-twinkle{to{opacity:.28}}
+@keyframes whale-puff{0%{opacity:0;transform:translate(3px,7px)}35%{opacity:1}100%{opacity:0;transform:translate(-11px,-16px)}}
+@media(prefers-reduced-motion:reduce){#whale-arrival,#whale-arrival *,#whale-arrival .sea-route::before{animation:none!important;transition:none!important}}
+@media(max-height:440px){#whale-arrival svg{width:64vh}#whale-arrival .sea-route{margin:6px auto}}
+</style><link rel="stylesheet" href="library.css"><style>
+.house-music {display:grid;gap:.7rem;color:inherit}
+.house-music progress {width:100%;height:.45rem;accent-color:#69abca}
+.house-music-list {display:grid;max-height:16rem;overflow:auto;margin-block:.25rem}
+.house-music-row {display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.3rem .5rem;border-bottom:1px solid #7595ad4a}
+.house-music-cloud summary {cursor:pointer;margin-block:.55rem}
+.house-music-cloud input {flex:1;min-width:12rem}
+.house-music-dialog {background:#13263b;color:#eef7ff;border:1px solid #517890;border-radius:22px;padding:1.35rem;width:min(650px,92vw);max-height:85dvh;overflow:auto}
+.house-music-dialog::backdrop {background:#0716239c}
+.whale-toolbar [aria-pressed=true] {outline:2px solid #83deff;outline-offset:1px}
+#stage.aquarium-finale #room-guide,#stage.aquarium-finale #near-prompt,#stage.aquarium-finale #chat-pet,#stage.aquarium-finale #pins {visibility:hidden!important}
+.finale-overlay {position:absolute;inset:0;z-index:18;pointer-events:auto;color:#fff4d8;font-family:system-ui;isolation:isolate}
+.finale-overlay::before,.finale-overlay::after {content:"";position:absolute;left:0;right:0;height:clamp(38px,9%,85px);z-index:-1;background:linear-gradient(#040a14,#070f1bef);pointer-events:auto}
+.finale-overlay::before {top:0}.finale-overlay::after {bottom:0}
+.finale-controls {display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;gap:.45rem}
+.finale-controls button,.finale-media button {pointer-events:auto;border:1px solid #e6c58e88;border-radius:20px;background:#172439;color:#fff4d8;cursor:pointer;padding:.35rem .7rem}
+.finale-outro {position:absolute;left:50%;bottom:10%;transform:translateX(-50%);width:min(470px,94%);max-height:73%;overflow:auto;background:#091425ee;border:1px solid #ffe4a875;border-radius:18px;padding:1rem;text-align:center;pointer-events:auto;animation:finale-arrival .9s ease-out}
+.finale-outro p {margin:.4rem 0 .7rem}.finale-ticket {border:1px dashed #d1ad71;padding:.6rem;margin:.5rem 0 .7rem;border-radius:13px;background:#201e2c}.finale-ticket h2 {margin:.15rem 0}
+.finale-media button {margin:.15rem}.finale-media video {width:100%;margin-top:.55rem;max-height:30vh;background:#050914}.finale-overlay [hidden] {display:none!important}
+@keyframes finale-arrival {from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce) {.finale-outro{animation:none}}
+</style>
+<style id="coastal-header">
+/* Whale House • night tide & mother-of-pearl */
+.top {
+  position:relative; isolation:isolate;
+  background:radial-gradient(ellipse at 22% 105%,#167d8f99,transparent 38%),
+    linear-gradient(114deg,#0d2948,#103e58 45%,#123854 70%,#1c2b52);
+  color:#f7fcff; border-bottom:1px solid #79c8c8;
+  padding-inline:clamp(12px,3vw,64px);
+  box-shadow:inset 0 -1px #fff2;
+}
+.top .tide,.top::before {
+  position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none;
+}
+.top::before {
+  content:""; opacity:.7;
+  background:radial-gradient(circle at 6% 18%,#fff 0 .8px,transparent 1.2px) 0 0/151px 53px,
+    radial-gradient(circle at 80% 56%,#b5faff 0 1px,transparent 1.5px) 0 0/227px 97px;
+}
+.top .brand {gap:8px; color:#fff9ea; letter-spacing:.05em; flex:none; text-shadow:0 2px 8px #05163080}
+.top .brand small {color:#aceeea;letter-spacing:.14em}
+.top .brand .mark {background:none;transform:none;width:49px;height:49px}
+.top .brand .mark svg {width:100%;height:100%;filter:drop-shadow(0 2px 5px #68eee638)}
+.top .tools {
+  gap:clamp(5px,.58vw,11px); min-width:0; padding:4px 2px;
+  overflow-x:auto; scrollbar-width:thin; scrollbar-color:#80cfcf66 transparent;
+}
+.top .tools>* {flex:none}
+.top .tools :is(button,#weather,.light) {
+  display:flex; align-items:center; gap:6px;
+  font-family:inherit; font-size:13px; line-height:1.25; font-weight:550;
+  color:#f5fdff; background:#132f4cd9; border:1px solid #a7deff54;
+  border-radius:12px; padding:0 clamp(8px,.75vw,15px); height:38px;
+  box-shadow:inset 0 1px 0 #ffffff12,0 2px 6px #041b3529;
+}
+.top .tools .light {background:#09293ab3;border-color:#97ede64a; border-radius:22px}
+.top .light time {font-variant-numeric:tabular-nums; color:#ffdf9d}
+.top .light svg {color:#ffd88a}
+.top .tools #light {font:inherit;color:#fff;cursor:pointer}
+.top .tools select option {background:#fff;color:#143957}
+.top .tools #room-light[data-mode=on] {background:#53402e;color:#ffebbb;border-color:#efc686ad}
+.top .tools #room-light[data-mode=ambient] {background:#4b3043;color:#ffd3bd;border-color:#f9a5789c}
+.top .tools #room-light[data-mode=off] {background:#10273e;color:#bfd0e0;border-color:#ffffff42}
+.top .tools #sound[aria-pressed=true] {color:#afffed;border-color:#6fdad4}
+.top .tools #dollhouse-toggle {
+  color:#053450;background:linear-gradient(115deg,#b2fae4,#76dfeb);font-weight:750;
+  border-color:#c8fff4;box-shadow:0 1px 13px #50feef36,inset 0 1px 0 #fff9;
+}
+.top .tools #dollhouse-toggle[aria-pressed=true] {background:linear-gradient(110deg,#ffe1a6,#ffba83);border-color:#fff0c8}
+.top .tools #language {color:#ccf9fa; border-radius:20px}
+.top .tools :is(button,#weather):hover,.top .tools .light:focus-within {border-color:#affffa;filter:brightness(1.2)}
+.bearing {display:none}
+body.exploring .space .heading {
+  color:#153d54; border-bottom:1px solid #a8cace;
+  background:linear-gradient(104deg,#fdf8e9 0%,#e0f4f3 27%,#edf5fb 64%,#f0edfa);
+  box-shadow:inset 0 1px white;
+}
+body.exploring .heading>div:first-child {display:flex;align-items:center;gap:9px;flex:none}
+body.exploring .heading .bearing {display:block;width:25px;height:25px}
+body.exploring .heading h1 {letter-spacing:.05em;font-weight:650}
+body.exploring .heading::before {
+  content:""; flex:1; order:1; height:5px;
+  background:linear-gradient(90deg,#c69956,#71bcc0 45%,transparent) left center/100% 1px no-repeat;
+}
+body.exploring .heading .camera-tools {order:2;min-width:0}
+body.exploring .space .heading .camera-tools :is(button,select,#form) {
+  color:#214860; font-family:inherit; font-size:13px; font-weight:550; line-height:1.25;
+  white-space:nowrap; border:1px solid #b3cdd6; border-radius:10px; background:#ffffffbf;
+  box-shadow:0 2px 4px #092b4b0a; padding:0 10px; height:34px;
+  pointer-events:auto; cursor:pointer;
+}
+body.exploring .space .heading .camera-tools :is(button[aria-pressed=true],#guide-toggle[aria-pressed=true]) {
+  background:#d1f2f0;color:#075865;border-color:#83c9c5;
+}
+body.exploring .space .heading .camera-tools #chat-toggle {
+  background:linear-gradient(116deg,#fff6dc,#ffe3c8);color:#76451d;border-color:#ddb885;
+}
+body.exploring .space .heading .camera-tools :is(button,select,#form):hover {border-color:#318793;background:#f8ffff}
+.top :focus-visible,.heading :focus-visible {outline:2px solid #eda942;outline-offset:1px}
+@media(prefers-reduced-motion:no-preference) {
+  .top .brand .mark svg,.top .tools>*,.heading .camera-tools>* {transition:transform .25s,filter .2s,border-color .2s}
+  .top .brand:hover .mark svg {transform:translateY(-2px) rotate(-8deg)}
+  .top .tide g[fill] {animation:coast-shimmer 5s ease-in-out infinite alternate}
+  @keyframes coast-shimmer {to{opacity:.46}}
+}
+@media(min-width:981px) and (max-width:1360px){
+  html[lang=en] .top {padding-inline:14px}
+  html[lang=en] .top .brand {font-size:22px;letter-spacing:.015em}
+  html[lang=en] .top .tools {gap:5px}
+}
+@media(max-width:1200px){
+  .top {padding-inline:12px}
+  .top .brand small {display:none}
+  .top .tools :is(button,#weather,.light) {padding:0 7px;font-size:12px;gap:4px;height:35px}
+}
+@media(max-width:980px){
+  .top .tools,body.exploring .heading .camera-tools {flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  body.exploring .heading .camera-tools {pointer-events:auto;padding:3px;gap:5px}
+  body.exploring .heading .camera-tools>* {flex:none}
+  body.exploring .heading::before {display:none}
+  body.exploring .space .heading {padding:2px 7px;gap:6px}
+  body.exploring .space .heading .camera-tools :is(button,select,#form) {padding-inline:7px;font-size:12px}
+  .top .brand .mark {width:40px;height:40px}
+}
+@media(max-width:640px){
+  .top {padding-inline:6px}
+  .top .brand {gap:0}
+  .top .tools #light {max-width:none}
+  body.exploring .heading .bearing {width:19px;height:19px}
+  body.exploring .heading>div:first-child {gap:4px;max-width:32vw}
+  body.exploring .heading h1 {font-size:15px;letter-spacing:0}
+}
+
+</style>
+</head>
+<body>
+<div id="whale-arrival" data-step="0" role="status">
+  <div class="voyage">
+    <svg viewBox="0 0 540 325" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ffdc9d"/><stop offset="1" stop-color="#ffedcc" stop-opacity=".12"/></linearGradient>
+        <linearGradient id="whaleback" x2=".28" y2="1"><stop stop-color="#6db6bf"/><stop offset=".5" stop-color="#397d97"/><stop offset="1" stop-color="#204b6a"/></linearGradient>
+        <linearGradient id="whaleside" x2="0" y2="1"><stop stop-color="#f8f4dc"/><stop offset="1" stop-color="#9ccfd2"/></linearGradient>
+        <path id="shine" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#db9c4b"/>
+        <path id="swell" d="M-180 0q45-14 90 0t90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0"/>
+        <radialGradient id="wake"><stop stop-color="#70adb3" stop-opacity=".58"/><stop offset="1" stop-color="#87b8c3" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="280" cy="143" r="112" fill="url(#dawn)"/>
+      <circle cx="280" cy="143" r="124" stroke="#d6ad71" opacity=".5" stroke-dasharray="1 8"/>
+      <g stroke="#97afb2" stroke-width="1.6" opacity=".68">
+        <path d="M88 123h91m-77-6q3-10 13-9 16-29 36 1 12-1 15 8M58 134h65M383 129h73m-58-6q6-17 17-7 13-25 28 7M431 139h52"/>
+        <path d="M347 71q9-6 16 1 4-10 15-11m-2 24q5-5 11-2 3-6 10-7"/>
+      </g>
+      <g class="sea-stars"><use href="#shine" x="185" y="80"/><use href="#shine" x="420" y="173"/><use href="#shine" x="104" y="228"/></g>
+      <ellipse cx="275" cy="261" rx="235" ry="42" fill="url(#wake)"/>
+      <g class="sail">
+        <!-- Lighthouse cottage, lit as the avatar, room and first frame become ready. -->
+        <g stroke="#345468" stroke-width="3">
+          <path d="M228 170v-52l34-32 35 32v52" fill="#fff6df"/>
+          <path d="M297 118h40v52h-40z" fill="#e9c49c"/>
+          <path d="M262 84h46l37 36h-48z" fill="#3e6e7d"/>
+          <path d="M286 93l23 22m-10-22 23 22" stroke="#67919b" stroke-width="2"/>
+          <path d="M297 99V75h15v38" fill="#b96e50"/><path d="M294 74h21" stroke-width="5"/>
+          <path d="M218 122l44-41 40 39" stroke-width="7"/>
+          <g fill="#77989d"><circle class="lit attic" cx="262" cy="113" r="8"/><path class="lit cabin" d="M238 131h17v19h-17zM307 130h20v18h-20z"/><path class="lit porch" d="M267 164v-26a10 10 0 0 1 20 0v26"/></g>
+          <path d="M246 131v18m-8-9h17m62-10v18m-10-9h20" stroke-width="1.7"/>
+          <path d="M209 166v-35m-10 10 10-20 10 20h-5l9 14h-28l9-14z" fill="#548b86"/>
+        </g>
+        <g class="puff" stroke="#8ca5a8" stroke-width="2"><circle cx="304" cy="61" r="3"/><circle cx="295" cy="47" r="5"/><circle cx="279" cy="33" r="7"/></g>
+        <g class="flukes" fill="#4588a0">
+          <path d="M154 211Q112 208 109 176Q73 181 58 143Q91 141 112 160Q116 131 148 129Q146 160 125 172Q138 198 165 193Z"/>
+          <path d="M68 148Q99 157 111 171M140 138Q125 148 119 163" stroke="#83c6c9" stroke-width="3"/>
+        </g>
+        <path d="M123 188C185 208 174 158 288 154C354 151 400 169 405 202C410 244 356 265 288 260Q212 255 172 224Q155 211 136 208Z" fill="url(#whaleback)"/>
+        <path d="M155 208C213 212 248 239 308 230Q350 222 405 206C401 246 348 265 288 260Q212 255 172 224Z" fill="url(#whaleside)"/>
+        <path d="M325 228q12 15 31 19m-49-16q10 16 31 22m-49-21q9 18 30 24" stroke="#82b7be" stroke-width="1.7"/>
+        <path d="M319 226Q367 234 405 205" stroke="#21455d" stroke-width="3"/>
+        <path d="M205 177q39-19 103-17" stroke="#a9d7d4" stroke-width="3"/>
+        <g fill="#acd8d3"><circle cx="201" cy="192" r="4"/><circle cx="217" cy="186" r="3"/><circle cx="220" cy="201" r="2"/><circle cx="189" cy="201" r="2"/></g>
+        <g class="whale-eye"><circle cx="356" cy="198" r="7" fill="#163049"/><circle cx="358" cy="196" r="2.5" fill="#fff"/></g>
+        <ellipse cx="343" cy="211" rx="10" ry="4" fill="#edb795" opacity=".87"/>
+        <path class="flipper" d="M284 217Q257 263 212 253Q221 224 253 210" fill="#316982" stroke="#295d79" stroke-width="2"/>
+      </g>
+      <g stroke-width="2"><use class="swell" href="#swell" y="263" stroke="#6ea8b7"/><use class="swell second" href="#swell" y="278" stroke="#fffef4"/></g>
+      <path d="M142 282h41m153 8h45m-226-18h-46m128 26h66" stroke="#8bb5bf" stroke-width="2"/>
+    </svg>
+    <strong>鲸居</strong><span lang="en">WHALE HOUSE</span>
+    <div class="sea-route"></div>
+    <div id="arrival-caption">潮水轻轻漫上来</div>
+  </div>
+</div>
+<noscript><style>#whale-arrival{display:none}</style></noscript>
+<script>setTimeout(()=>document.querySelector('body > #whale-arrival')?.remove(),45000);</script>
+<header class="top">
+<svg class="tide" aria-hidden="true" viewBox="0 0 1440 76" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="surf" x2="0" y2="1"><stop stop-color="#63e8dc" stop-opacity=".3"/><stop offset="1" stop-color="#31acdb" stop-opacity=".02"/></linearGradient>
+    <path id="foam" d="M-2 47C142 118 220 11 365 51S570 91 723 42 940 93 1110 55 1319 4 1442 47"/>
+  </defs>
+  <path d="M0 36Q80 103 242 49T533 70T917 60T1245 68T1440 22V76H0Z" fill="url(#surf)"/>
+  <g stroke="#71e1e1" stroke-width=".8">
+    <use href="#foam" opacity=".42"/><use href="#foam" y="5" opacity=".28"/><use href="#foam" y="10" opacity=".17"/>
+    <path d="M180 21L212 29 257 10 286 22 320 17" opacity=".44" stroke-dasharray="2 3"/>
+  </g>
+  <g fill="#ffdf9e"><path d="M257 3Q257 10 264 10Q257 10 257 17Q257 10 250 10Q257 10 257 3M320 13l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/><circle cx="180" cy="21" r="1.3"/><circle cx="212" cy="29" r="2"/><circle cx="286" cy="22" r="1.4"/></g>
+</svg><a class="brand" href="#/living" aria-label="鲸居客厅"><span class="mark" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+  <circle cx="28" cy="28" r="25" stroke="#92e9ea" stroke-opacity=".52" fill="#135772"/>
+  <path d="M34 6a20 20 0 0 1 14 28A22 22 0 0 0 34 6" fill="#ffdc94"/>
+  <path d="M6 30C8 15 27 14 33 25Q39 34 45 26Q38 24 39 17Q45 17 47 22Q50 17 56 19Q56 25 49 27C45 44 18 49 6 34Z" fill="#8bf1ee"/>
+  <path d="M6 32Q16 35 23 29Q32 39 44 32C35 45 12 46 6 34Z" fill="#fff5d9"/>
+  <path d="M22 30Q28 30 31 39Q21 38 22 30" fill="#29adc7"/>
+  <circle cx="15" cy="27" r="1.65" fill="#072740"/>
+  <path d="M20 15Q19 8 14 11M23 14Q25 6 29 10M9 43Q17 39 25 44T45 43" stroke="#bafaff" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M33 9l1.4 4.6L39 15l-4.6 1.4L33 21l-1.4-4.6L27 15l4.6-1.4Z" fill="#ffe098"/>
+</svg></span><span class="brand-title">鲸居</span> <small>微缩小屋</small></a><div class="tools"><label class="light"><span data-icon="sun"></span><time id="clock"></time><select id="light" aria-label="场景光照"><option value="live">北京实时</option><option value="day">白天预览</option><option value="night">夜间预览</option></select></label><select id="weather" aria-label="全屋天气" title="切换全屋统一天气（同步阳台与所有房间窗外）"><option value="auto">🌤️ 自动天气</option><option value="day">☀️ 晴昼微风</option><option value="sunset">🌅 橘子海黄昏</option><option value="starry">🌌 银河星空</option><option value="rain">🌧️ 微雨静谧</option></select><button id="room-light" data-mode="on" title="切换室内灯光：全开 / 氛围光 / 关灯">💡 全开</button><button id="sound" aria-pressed="false" title="开启或关闭环境音与交互音效">🔇 声音</button><button id="blog-search-toggle" type="button" title="全局搜索 (Ctrl+K)">⌕ 搜索</button><button id="directory"><span data-icon="library"></span><span>全屋目录</span></button><button id="dollhouse-toggle" type="button" aria-pressed="false">🗺️ 全屋沙盘导览</button><button id="language" type="button">中 / EN</button></div></header>
+<main><aside class="rail"><p class="rail-head">房间</p><nav id="rooms" aria-label="主要房间"></nav><p class="rail-head extra">生活角落</p><nav id="annex" aria-label="附属空间"></nav></aside>
+<section class="space"><div class="heading"><div><svg class="bearing" aria-hidden="true" viewBox="0 0 32 32" fill="none">
+  <circle cx="16" cy="16" r="12" stroke="#58a4b2"/><path d="M16 0v6M16 26v6M0 16h6M26 16h6" stroke="#356478"/>
+  <path d="M24 7l-5 12-6-6Z" fill="#147185"/><path d="M8 25l5-12 6 6Z" fill="#cb9044"/>
+</svg><span id="english"></span><h1 id="title">客厅</h1></div><div class="camera-tools"><button id="guide-toggle" type="button" aria-pressed="true">🧭 隐藏导览标签</button><button id="floor-btn" hidden title="一键优雅上下楼">🪜 去二楼</button><select id="form" aria-label="角色阶段"><option value="child-happy" selected>幼年 · 开心（Tripo 原模）</option><option value="teen-melancholy">青少年 · 抑郁（Tripo 原模）</option></select><button id="chat-toggle" type="button" aria-pressed="false" title="与大肥鱼对话（也可直接点击场景中的角色）">💬 对话</button><select id="games-mood" aria-label="电竞房氛围灯" hidden><option value="ice">冰海蓝</option><option value="violet">赛博紫</option><option value="warm">暖白</option></select><button id="view" title="切换角色背后、侧面和正面视角">视角 · 背后</button><button id="markers" aria-pressed="false" title="显示或收起房门标记"><span data-icon="map-pin"></span>房门</button></div></div>
+<div id="stage"><canvas id="scene" tabindex="0" aria-label="第三人称微缩小屋，可点击地面或家具"></canvas><div id="pins"></div><div id="room-guide" hidden></div>
+<div id="dollhouse-labels" hidden></div>
+<div id="dollhouse-controls" role="group" aria-label="沙盘楼层" hidden><button type="button" data-doll-floor="all" aria-pressed="true">全部展开</button><button type="button" data-doll-floor="1" aria-pressed="false">1F 一楼</button><button type="button" data-doll-floor="2" aria-pressed="false">2F 二楼</button></div>
+<p id="dollhouse-loading" role="status" hidden>正在展开房间…</p>
+<div id="guide-intro" hidden><span id="guide-intro-text">拖动镜头探索，或打开全屋沙盘直接选房。</span><button id="guide-intro-close" type="button" aria-label="关闭导览提示">×</button></div><button id="near-prompt" hidden></button><div id="balcony-hud" hidden><div class="sky-pills" role="group" aria-label="阳台天色切换"><button data-sky="auto" aria-pressed="true">实时</button><button data-sky="day" aria-pressed="false">☀️ 晴昼</button><button data-sky="sunset" aria-pressed="false">🌅 黄昏</button><button data-sky="starry" aria-pressed="false">🌌 银河星空</button><button data-sky="rain" aria-pressed="false">🌧️ 微雨</button></div><div id="lounge-actions" hidden><button id="lounge-note">📖 荆州秋色</button><button id="lounge-stand">🚶 起身</button></div></div><p id="toast" hidden></p><p id="fallback" hidden>当前设备使用阅读视图，可从下方物件和全屋目录阅读。</p></div>
+<div class="inventory"><div class="section-title"><span data-icon="archive"></span><h2>屋内物件</h2></div><div id="objects"></div></div></section></main><div id="bed-hud" hidden><button id="bed-night" aria-pressed="false">🌙 仅亮床头灯</button><button id="bed-noise" aria-pressed="false">🎵 助眠白噪音</button><button id="bed-phone">📱 看床头手机</button><button id="bed-stand">🛏️ 下床</button></div><div id="window-hud" hidden><button id="window-curtain">🪟 合上窗帘</button><button id="window-note">📖 窗边十分钟</button><button id="window-stand">🚶 离开飘窗</button></div><div id="games-hud" hidden><button id="games-open">打开游戏系统</button><button id="games-stand">起身</button></div><div id="mahjong-hud" hidden><button id="mahjong-play">打开牌桌</button><button id="mahjong-stand">离开牌桌</button></div><div id="massage-hud" hidden><button id="massage-stand">结束按摩 · 起身</button></div><div id="blog-seat-hud" hidden><button id="study-desk-open">打开鲸屿书馆</button><button id="blog-stand">起身</button></div><div id="sofa-hud" hidden><button id="sofa-tv">📺 打开电视换台</button><button id="sofa-guest">📝 来客留言簿</button><button id="sofa-album">🗄️ 成长相册</button><button id="sofa-stand">🚶 起身</button></div>
+<nav id="blog-dock" aria-label="鲸居快捷导览"></nav>
+<dialog id="blog-search" aria-labelledby="blog-search-title">
+  <header><h2 id="blog-search-title">搜索鲸居</h2><button type="button" aria-label="关闭搜索">×</button>
+    <input type="search" role="combobox" aria-controls="blog-search-results" aria-autocomplete="list" aria-expanded="true">
+  </header>
+  <p role="status"></p><div id="blog-search-results" role="listbox"></div><footer></footer>
+</dialog>
+<dialog id="sheet"><div class="sheet-top"><span id="crumb"></span><button type="button" id="sheet-language">中 / EN</button><button id="close" aria-label="关闭"><span data-icon="x"></span></button></div><div id="sheet-body"></div></dialog>
+
+<dialog id="mahjong-dialog" aria-labelledby="mj-title">
+  <header class="mj-top"><h2 id="mj-title">通城麻将</h2><div id="mj-bonds" aria-label="本桌羁绊"></div><button id="mj-close" type="button" aria-label="收起牌桌">×</button></header>
+  <section id="mj-setup" class="mj-setup">
+    <div id="mj-roster"></div>
+    <section id="mj-bond-rules" aria-labelledby="mj-bond-rules-title" hidden>
+      <h3 id="mj-bond-rules-title">本桌生肖规则</h3>
+      <dl id="mj-bond-list" aria-live="polite"></dl>
+    </section>
+    <button id="mj-start" class="mj-primary" type="button">开局发牌</button><button id="mj-shuffle" type="button">换一桌牌友</button>
+    <details class="mj-rules"><summary id="mj-rules-summary">本桌规则与铜钱</summary>
+      <p id="mj-rules-tiles">共 112 张，万、筒、条各 36 张，红中 4 张。红中是唯一赖子，可以替任意数牌胡牌，不能吃、碰或杠。打出的红中也能被其他牌友当赖子胡。普通胡要二五八将，七小对可门清胡。</p>
+      <p id="mj-rules-scoring">每种可同时成立的大胡加 2 番，屁胡 1 番。硬胡加 1 番。每打出一张红中，自己的本局胡牌倍率加 1，从 ×1 起累加。</p>
+      <p id="mj-rules-coins">大肥鱼起始 1,000 铜钱。生肖牌友首次上桌按各自身家随机起资，余额会延续。每席付款为 10 × 2 的番数次方 × 羁绊倍率 × 红中倍率。点炮由出牌者付，自摸由其余三家付。铜钱见底的牌友下局补给 1,000。<sup>番数</sup> × 羁绊倍率，点炮由出牌者支付，自摸由其余三家支付。桌上铜钱用完，下局补给 1000。</p>
+    </details>
+  </section>
+  <section id="mj-board" class="mj-board" hidden>
+    <p id="mj-message" role="status" tabindex="-1"></p>
+    <div id="mj-table"></div>
+    <div id="mj-result" role="status"></div>
+    <div id="mj-hand" aria-label="你的手牌"></div>
+    <div class="mj-controls"><div id="mj-actions" aria-label="可用操作"></div><div id="mj-bond-actions" aria-label="羁绊操作"></div></div>
+  </section>
+  <div id="mj-notice" role="status" aria-atomic="true"></div>
+</dialog>
+<p class="sr" id="status" aria-live="polite"></p>
+<script src="vendor/three.min.js"></script><script src="vendor/icons.js"></script><script src="src/house-state.js"></script><script src="src/music-library.js"></script><script src="src/audio.js"></script><script src="src/environment.js"></script><script src="src/materials.js"></script><script src="src/weather-system.js"></script><script src="src/camera-director.js"></script><script src="src/resource-manager.js"></script><script src="src/character-actions.js"></script><script src="src/interaction-manager.js"></script><script src="src/room-kitchen.js"></script><script src="src/living-luxury.js"></script><script src="src/balcony-sky.js"></script><script src="src/furniture-loader.js"></script><script src="src/articles.js"></script><script src="src/menu.js"></script><script src="src/content.js"></script><script src="src/i18n.js"></script><script src="src/art.js"></script><script src="src/tripo-chibi-loader.js"></script><script src="src/outfits.js"></script><script src="src/mahjong-game.js"></script><script src="src/mahjong-tiles.js"></script><script src="src/mahjong-zodiac.js"></script><script src="src/room-bedroom.js"></script><script src="src/room-bath.js"></script><script src="src/books-library.js"></script><script src="src/stickers.js"></script><script src="src/room-study.js"></script><script src="src/room-studio.js"></script><script src="src/room-resume.js"></script><script src="src/room-memory.js"></script><script src="src/room-aquarium.js"></script><script src="src/botanicals.js"></script><script src="src/doors.js"></script><script src="src/room-gallery.js"></script><script src="src/room-hallbath.js"></script><script src="assets/photos/frame-previews.js"></script><script src="src/models.js"></script><script src="src/navigation.js"></script><script src="src/special-exhibits.js"></script><script src="src/message-config.js"></script><script src="src/messages.js"></script><script src="src/living-ui.js"></script><script src="src/dollhouse.js"></script><script src="src/room-guide.js"></script><script src="src/scene.js"></script><script src="src/mahjong-ui.js"></script><script src="src/github-repos.js"></script><script src="src/han-search.js"></script><script src="src/library-ui.js"></script><script src="src/blog-navigation.js"></script><script src="src/house-dialogue.js"></script><script src="src/house-chat-pet.js"></script><script src="src/character-chat.js"></script><script src="src/app.js"></script></body></html>

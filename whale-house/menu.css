@@ -1,0 +1,65 @@
+/* Whale House · kitchen counter and drinks cabinet */
+#sheet:has(.wm-menu){width:min(820px,95vw)}
+.wm-menu{--pine:#225b50;--ink:#243e38;--line:#d9ded2;--honey:#914923;color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+.wm-menu *{box-sizing:border-box;min-width:0}
+.wm-menu button,.wm-menu input,.wm-menu select{font:inherit;color:inherit}
+.wm-menu .wm-chip,.wm-menu .wm-primary,.wm-menu select,.wm-menu .wm-search{border-radius:11px;border:1px solid var(--line);background:#fffefa;padding:7px 12px;min-height:37px;max-width:100%}
+.wm-menu button,.wm-menu select,.wm-menu summary{cursor:pointer;touch-action:manipulation}
+.wm-menu .wm-chip{font-size:13px;border-radius:20px;line-height:1.35;transition:background .15s,color .15s;white-space:normal}
+.wm-menu .wm-chip:hover:enabled{background:#e2eee7;color:#154439;border-color:#96b9ac}
+.wm-menu .wm-chip[aria-pressed=true],.wm-menu .wm-chip[aria-pressed=true]:hover{color:white;background:var(--pine);border-color:var(--pine);font-weight:600}
+.wm-menu button:disabled{opacity:.62;cursor:default}
+.wm-menu :focus-visible{outline:3px solid #b7753c;outline-offset:2px}
+.wm-row,.wm-controls,.wm-entry{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.wm-row{margin:8px 0}
+.wm-row:empty,.wm-history:empty{display:none}
+.wm-controls{margin:12px 0;gap:10px}
+.wm-field{display:flex;align-items:center;gap:8px;color:#52675e;font-size:13px}
+.wm-controls .wm-field{flex:1 1 152px}
+.wm-menu .wm-field select{flex:auto;color:var(--ink);font-weight:600;padding:6px 9px}
+.wm-menu .wm-field:first-child:last-child select{max-width:200px}
+.wm-stage{position:relative;text-align:center;padding:21px 14px 18px;border:1px solid #dfcfb4;border-radius:18px;background:radial-gradient(ellipse at 90% 110%,#f8deb4aa,transparent 58%),linear-gradient(125deg,#f9eedb,#fffcf5 65%);box-shadow:inset 0 0 0 5px #fff9ee99}
+.wm-stage .wm-row{justify-content:center;margin:14px 0 0}
+.wm-count,.wm-meta{font-size:12px;letter-spacing:.075em;color:var(--honey);font-weight:650}
+.wm-result strong{display:block;font:700 clamp(21px,4vw,30px)/1.4 "Songti SC","SimSun",serif;margin:9px auto;animation:wm-arrive .25s ease-out}
+.wm-desc{font-size:13px;color:#526257;margin-top:3px}
+.wm-menu .wm-primary{display:block;min-width:min(200px,100%);margin:14px auto 0;background:var(--pine);color:#fffdf6;padding:10px 24px;font-weight:650;border:0;box-shadow:0 4px 10px #245e4e22;letter-spacing:.06em}
+.wm-menu .wm-primary:hover:enabled{background:#17483f}
+.wm-sub,.wm-history{font-size:12px;color:#566b62;line-height:1.7;margin:12px 0}
+.wm-fold{border-top:1px solid var(--line)}
+.wm-fold summary{font-weight:600;color:var(--pine);padding:11px 0;font-size:13px}
+.wm-fold summary:hover{color:var(--honey)}
+.wm-editor,.wm-matches{padding-bottom:12px}
+.wm-menu .wm-search{width:100%;font-size:16px}
+.wm-entry{margin:8px 0;flex-wrap:nowrap}
+.wm-entry>*:first-child{flex:1}
+.wm-entry .wm-chip{flex-shrink:0;font-size:12px}
+.wm-matches{max-height:36vh;overflow:auto;overscroll-behavior:contain}
+.wm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:15px}
+.wm-card{background:#fffef9;border:1px solid #dedecd;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #53442b09}
+.wm-photo{display:block;width:100%;height:auto;aspect-ratio:640/446;object-fit:cover;background:#e7ece5}
+.wm-pad{padding:15px 17px 4px}
+#sheet-body .wm-card h3{margin:5px 0;font-size:19px;line-height:1.4;color:var(--ink)}
+.wm-note,.wm-steps{font-size:14px;line-height:1.75;color:#40574e}
+.wm-pad .wm-fold,.wm-result .wm-fold{margin-top:11px}
+.wm-result .wm-fold{max-width:470px;margin-inline:auto;border-top:0}
+.wm-result .wm-fold summary{padding:2px}
+.wm-steps{padding-bottom:12px;text-align:left}
+.wm-steps b,.wm-tip{display:block;margin:6px 0;color:var(--honey);font-size:13px}
+@keyframes wm-arrive{from{transform:translateY(4px);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.wm-result strong{animation:none}}
+@media(max-width:600px){
+  .wm-grid{grid-template-columns:1fr}
+  .wm-menu .wm-chip{padding:6px 10px}
+  .wm-menu .wm-row{gap:5px}
+  .wm-menu .wm-controls{gap:6px}
+  .wm-controls .wm-field{flex:1 1 120px;display:grid;gap:2px}
+  .wm-menu .wm-field select{width:100%}
+  .wm-menu .wm-field:first-child:last-child select{max-width:none}
+  .wm-stage{padding:15px 8px}
+  .wm-entry .wm-chip{padding:6px 8px}
+}
+
+.wm-menu .wm-shop{display:inline-block;font-size:17px;font-weight:650;color:var(--pine);margin-bottom:6px}
+.wm-shop+.wm-note{margin-bottom:12px}
+.wm-menu .wm-mini{display:block;width:128px;height:80px;margin:6px auto;object-fit:cover;border-radius:12px}

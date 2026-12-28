@@ -1,10 +1,12 @@
-![鲸居 · Whale House，一座可以走进去的个人博客。黄昏的光从阳台照进客厅。](art/loft.jpg)
+[![鲸居 · Whale House，点击进入三维个人博客。黄昏的光从阳台照进客厅。](art/loft.jpg)](https://jingyue520.github.io/Yue/whale-house/)
+
+**[进入鲸居 · 在线漫游 ↗](https://jingyue520.github.io/Yue/whale-house/)**　 ·　 [直接去书房](https://jingyue520.github.io/Yue/whale-house/#/study/books)　 ·　 [查看前端源码](whale-house/src/)　 ·　 [后端与工具](tools/)　 ·　 [下载完整项目](https://github.com/JingYue520/Yue/archive/refs/heads/main.zip)
 
 **如果把博客的目录换成一张户型图，你会先推开哪扇门？**
 
 在鲸居，想读点东西就去书房，想看项目就去造物间。也可以哪儿都不去，坐在沙发上，等窗外的天色暗下来。
 
-鲸居用 Three.js 搭建，共两层、14 个空间。这里收录了实机画面和三篇技术笔记，可以直接在 GitHub 上读。
+鲸居用 Three.js 搭建，共两层、14 个空间。点击上方图片就可以进屋，也可以直接在这里读[技术笔记](#博客精选)或[查看运行说明](#源码与本地运行)。
 
 ## 在同一张沙发上，等四种天气
 
@@ -31,6 +33,25 @@
 **模型权重没变，对话越长，显存为什么越吃紧？** 假设模型有 32 层、8 个 KV 头，每头 128 维，缓存采用 BF16。每多保留一个 token，就多存 128 KiB 的键和值。聊到 8,192 个 token，仅这一条对话的缓存就要用掉 1 GiB。
 
 [打开书房笔记，自己算一遍显存预算 →](notes/kv-cache.md)
+
+## 源码与本地运行
+
+下载 ZIP 并解压，双击 [whale-house/index.html](whale-house/index.html) 即可离线逛屋。在线体验需要浏览器支持 WebGL，按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 可直达房间和笔记。
+
+| 想了解什么 | 从这里读起 |
+| --- | --- |
+| 房间怎样搭建、切换和释放 | [场景调度](whale-house/src/scene.js) · [房间模型](whale-house/src/models.js) · [资源管理](whale-house/src/resource-manager.js) |
+| 角色怎样走路、绕开家具 | [寻路算法](whale-house/src/navigation.js) · [角色动作](whale-house/src/character-actions.js) |
+| 书库与搜索如何工作 | [书籍原文与笔记](whale-house/books/) · [同步脚本](tools/sync-books.mjs) · [阅读器](whale-house/src/library-ui.js) |
+| 留言和排行榜如何保存 | [留言前端](whale-house/src/messages.js) · [Python 留言服务](tools/whale_messages.py) · [本地服务器](tools/whale_server.py) |
+
+GitHub Pages 上的留言和排行榜保存在当前浏览器。要运行带共享留言和排行榜的版本，在仓库根目录用 Python 3.10 或更高版本启动服务，然后访问 [localhost:8080](http://localhost:8080/)。
+
+```sh
+python tools/whale_server.py --host 127.0.0.1 --port 8080
+```
+
+前端使用本地 Three.js r160 和经典脚本，无需打包。修改书库后，在根目录运行 `node tools/check-house.mjs` 同步内容并检查房间与寻路。公开版保留三首原创黑胶和本机选歌功能，未附带商业录音、个人数据库或访问密钥。
 
 ---
 

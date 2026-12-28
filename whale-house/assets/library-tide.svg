@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" preserveAspectRatio="xMaxYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#132843"/><stop offset=".48" stop-color="#457988"/><stop offset=".74" stop-color="#eeae79"/></linearGradient>
+ <linearGradient id="shade"><stop stop-color="#102938"/><stop offset=".43" stop-color="#102938" stop-opacity=".92"/><stop offset=".78" stop-color="#102938" stop-opacity="0"/></linearGradient>
+ <linearGradient id="wave" x2=".24" y2="1"><stop stop-color="#55a2a3"/><stop offset="1" stop-color="#0b283c"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#ffe4aa" stop-opacity=".65"/><stop offset="1" stop-color="#ffd59c" stop-opacity="0"/></radialGradient>
+ <path id="star" d="M0 -5 Q0 0 4 0 Q0 0 0 5 Q0 0 -4 0 Q0 0 0 -5" fill="#fff1cd"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H1000V260H0Z"/>
+<circle cx="805" cy="106" r="118" fill="url(#halo)"/><circle cx="805" cy="106" r="61" fill="#ffebba"/>
+<g fill="none" stroke="#fff1cc" stroke-opacity=".46"><circle cx="805" cy="106" r="72"/><circle cx="805" cy="106" r="76"/>
+<path d="M490 105L615 54 646 72 678 48 723 58M890 57L935 83 970 29"/><path d="M544 101h123m-70 6h116m154-3h82m-206 8h-61"/></g>
+<use href="#star" x="615" y="54"/><use href="#star" x="646" y="72"/><use href="#star" x="678" y="48"/><use href="#star" x="723" y="58"/><use href="#star" x="890" y="57"/><use href="#star" x="935" y="83"/><use href="#star" x="970" y="29"/>
+<path fill="#516478" d="M450 183L546 94 596 120 637 115 710 161 744 180 872 167 929 123 951 132 1000 96V260H450"/>
+<path fill="#203f54" d="M440 134L590 147 637 137 736 188 856 188 920 158 963 151 1000 126V260H440"/>
+<path fill="#e1af7b" d="M500 180H1000V230H500Z"/>
+<path fill="#16384b" d="M800 180Q794 147 778 134C764 122 735 137 702 92Q746 106 779 108Q799 111 808 129Q819 105 854 99Q890 93 908 75Q895 113 857 125Q826 132 822 180Z"/>
+<path d="M707 96Q730 116 764 115T803 165M832 118Q870 111 902 84" fill="none" stroke="#85b2ae" stroke-width="2"/>
+<path fill="url(#wave)" d="M0 195Q490 137 627 189T896 180Q951 161 1000 179V260H0Z"/>
+<path d="M592 179Q711 222 828 200T1010 174M586 191Q723 231 828 208T1023 184M617 211Q736 242 876 213" stroke="#fdd898" fill="none" opacity=".66"/>
+<path fill="#0e2d40" d="M0 200Q448 138 645 217T1000 206V260H0Z"/>
+<path fill="url(#shade)" d="M0 0H1000V260H0Z"/>
+</svg>

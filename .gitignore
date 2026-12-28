@@ -1,0 +1,15 @@
+# Local visitor data and service configuration
+/data/
+*.sqlite3*
+*.db
+__pycache__/
+.env
+.env.*
+
+node_modules/
+whale-house/assets/models/raw/
+whale-house/assets/references/
+whale-house/music/*
+!whale-house/music/README.md
+!whale-house/music/notes.json
+whale-house/media/

@@ -1,0 +1,78 @@
+
+[hidden] { display: none !important; }
+.top .brand { white-space: nowrap; }
+.top .tools { gap: clamp(4px,1.05vw,14px); }
+.top .tools button,.top .tools select { white-space: nowrap; }
+html[lang="en"] .brand small { display:none; }
+.top .tools #dollhouse-toggle {
+  background: #e5eef0;
+  border: 1px solid #b8cdd1;
+  color: #224a55;
+  font-weight: 700;
+}
+#dollhouse-toggle[aria-pressed="true"] { background: #244d57; border-color: #244d57; color: #fff; }
+#language, #sheet-language { color: #294852; font-weight: 650; white-space: nowrap; }
+#sheet-language { margin-inline-start: auto; margin-inline-end: .45rem; }
+#room-guide, #dollhouse-labels { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.guide-room, .guide-object {
+  position: absolute; top: 0; left: 0; display: inline-flex; align-items: center;
+  gap: .28rem; border: 1px solid #fff; border-radius: 999px;
+  background: #fcfcfa; color: #263943; white-space: nowrap;
+  box-shadow: 0 2px 9px #131d2c33; pointer-events: auto; line-height: 1.13;
+  font: 650 12px/1.13 system-ui,sans-serif;
+}
+.guide-room { min-height: 27px; padding: 3px 8px; cursor: pointer; }
+.guide-room:hover,.guide-room:focus-visible { background: #e7f5f4; z-index: 3; }
+.guide-room.guide-core { background: #ecf7f5; border-color: #a5cbca; color: #184c57; }
+.guide-room small {
+  background: #d4e9e5; color: #205a60; padding: 2px 5px; border-radius: 999px; font-size: 10px;
+}
+.guide-object { gap: 0; overflow: hidden; }
+.guide-object button {
+  border: 0; border-radius: 0; background: transparent; color: inherit;
+  font: inherit; padding: .32rem .56rem; min-height: 25px; cursor: pointer; white-space: nowrap;
+}
+.guide-object button:hover,.guide-object button:focus-visible { background: #e2f1f0; }
+.guide-object .guide-quick { background: #eaf6f4; border-inline-start: 1px solid #d4e9e7; padding-inline: .36rem; }
+.guide-object:focus-within { outline: 2px solid #72a6a9; }
+#dollhouse-controls,#guide-intro {
+  position: absolute; z-index: 6; display: flex; align-items: center; gap: .25rem;
+  border: 1px solid #fff; border-radius: 999px; padding: .27rem;
+  background: #f8faf9f2; color: #233c46; box-shadow: 0 3px 12px #1d25373d;
+}
+#dollhouse-controls { inset: .64rem auto auto 50%; transform: translateX(-50%); white-space: nowrap; }
+#dollhouse-controls button,#guide-intro button {
+  background: transparent; border: 0; color: inherit; border-radius: 999px; font: 650 .79rem system-ui,sans-serif;
+  min-height: 28px; padding: .24rem .60rem; cursor: pointer;
+}
+#dollhouse-controls button[aria-pressed="true"] { background: #295361; color: #f9fffe; }
+#dollhouse-loading { position: absolute; z-index: 5; margin: 0; inset: auto auto .7rem .8rem; color: #fff; }
+#guide-intro { inset: auto .75rem .75rem .75rem; width: fit-content; max-width: calc(100% - 1.5rem); border-radius: 12px; padding-inline-start: .70rem; font-size: .78rem; }
+#guide-intro button { font-size: 1.05rem; }
+#stage.dollhouse-active #scene { cursor: grab; }
+#stage.dollhouse-active #scene:active { cursor: grabbing; }
+#stage.dollhouse-active [id$="-hud"],#stage.dollhouse-active #pins,#stage.dollhouse-active #near-prompt,
+#stage.dollhouse-active #room-guide,#stage.dollhouse-active #guide-intro { display: none !important; }
+body.guide-map .camera-tools { visibility: hidden; }
+@media (max-width: 900px) {
+  .top { padding-inline: .75rem; gap: .5rem; }
+  .top .brand small { display:none; }
+  .top .tools { overflow-x:auto; max-width:100%; padding-block:.24rem; }
+  .camera-tools { flex-wrap: wrap; justify-content: flex-end; }
+  .guide-room,.guide-object { font-size: 11px; }
+  .guide-room { gap: .16rem; padding-inline: 5px; }
+  .guide-room small { font-size: 9px; }
+}
+@media (max-width: 640px) {
+  .top { gap: .20rem; }
+  .top .brand{font-size: 0;}
+  .top .tools { flex: 1; }
+  .top .tools :is(#dollhouse-toggle,#language) { order: -1; }
+}
+
+
+/* Keep the quick-open chip when the same gallery exhibit also has a proximity prompt. */
+#room-guide:not([hidden]):has(> [data-guide-key="gallerySculpture"]:not([hidden])) ~ #near-prompt[data-key="gallerySculpture"],
+#room-guide:not([hidden]):has(> [data-guide-key="galleryArt-atrium"]:not([hidden])) ~ #near-prompt[data-key="galleryArt-atrium"],
+#room-guide:not([hidden]):has(> [data-guide-key="galleryArt-balcony"]:not([hidden])) ~ #near-prompt[data-key="galleryArt-balcony"],
+#room-guide:not([hidden]):has(> [data-guide-key="galleryArt-shell"]:not([hidden])) ~ #near-prompt[data-key="galleryArt-shell"] { display:none; }
