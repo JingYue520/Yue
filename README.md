@@ -1,8 +1,8 @@
-[![鲸居 · Whale House，点击进入三维个人博客。黄昏的光从阳台照进客厅。](art/loft.jpg)](https://jingyue520.github.io/Yue/whale-house/)
+[![鲸居 · Whale House，点击进入三维个人博客。黄昏的光从阳台照进客厅。](art/loft.jpg)](https://jingyue595.github.io/Yue/whale-house/)
 
-## [🐳 点击进入鲸居 · 3D 个人博客 ↗](https://jingyue520.github.io/Yue/whale-house/)
+## [🐳 点击进入鲸居 · 3D 个人博客 ↗](https://jingyue595.github.io/Yue/whale-house/)
 
-点上方封面或标题就能走进客厅，无需下载或登录。也可以[直接去书房读书](https://jingyue520.github.io/Yue/whale-house/#/study/books)。
+点上方封面或标题就能走进客厅，无需下载或登录。也可以[直接去书房读书](https://jingyue595.github.io/Yue/whale-house/#/study/books)。
 
 **如果把博客的目录换成一张户型图，你会先推开哪扇门？**
 
@@ -36,9 +36,9 @@
 
 [打开书房笔记，自己算一遍显存预算 →](notes/kv-cache.md)
 
-## [🐳 在线打开鲸居个人博客 ↗](https://jingyue520.github.io/Yue/whale-house/)
+## [🐳 在线打开鲸居个人博客 ↗](https://jingyue595.github.io/Yue/whale-house/)
 
-[进入三维客厅](https://jingyue520.github.io/Yue/whale-house/)　·　[打开鲸屿书馆](https://jingyue520.github.io/Yue/whale-house/#/study/books)
+[进入三维客厅](https://jingyue595.github.io/Yue/whale-house/)　·　[打开鲸屿书馆](https://jingyue595.github.io/Yue/whale-house/#/study/books)
 
 单击即可在支持 WebGL 的浏览器里体验，无需下载。进屋后按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 可以搜索房间和笔记。
 
@@ -54,7 +54,7 @@
 <details>
 <summary>下载源码、离线体验与本地服务配置</summary>
 
-如需离线访问，请先[下载项目 ZIP](https://github.com/JingYue520/Yue/archive/refs/heads/main.zip) 并解压，再在电脑的文件夹里双击 `whale-house/index.html`。
+如需离线访问，请先[下载项目 ZIP](https://github.com/JingYue595/Yue/archive/refs/heads/main.zip) 并解压，再在电脑的文件夹里双击 `whale-house/index.html`。
 
 GitHub Pages 上的留言和排行榜保存在当前浏览器。要运行带共享留言和排行榜的版本，在仓库根目录用 Python 3.10 或更高版本启动服务，然后访问 `http://localhost:8080/`。
 
@@ -68,4 +68,4 @@ python tools/whale_server.py --host 127.0.0.1 --port 8080
 
 ---
 
-[回到 JingYue 的主页](https://github.com/JingYue520)　·　[如果是你，会在小屋里添点什么？](https://github.com/JingYue520/Yue/issues/new)
+[回到 JingYue 的主页](https://github.com/JingYue595)　·　[如果是你，会在小屋里添点什么？](https://github.com/JingYue595/Yue/issues/new)
